@@ -241,7 +241,7 @@ int main(int argc, char** argv)
 
   try {
     // Assemble with dump (primary path: .dump section lookup)
-    const std::vector<char> elf_with_dump = assemble(root, {});
+    const std::vector<char> elf_with_dump = assemble(root, {"textdump"});
     write_elf(out_with_dump, elf_with_dump);
 
     // Assemble without dump (fallback path: ISA binary walk)

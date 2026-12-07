@@ -22,6 +22,7 @@ constexpr uint32_t max_pages = 32640;
 class aie2ps_preprocessor: public preprocessor
 {
   const std::string disable_dump_map = "disabledump";
+  const std::string text_dump_map = "textdump";
   const std::string full_dump_map = "fulldump";
   std::shared_ptr<std::map<std::string, std::shared_ptr<isa_op>>> m_isa;
 public:
@@ -56,12 +57,14 @@ public:
     // Process flags before parsing
     auto flags = tinput->get_flags();
     uint32_t optimize = 0;
-    asm_dump_flag debug_flag = asm_dump_flag::text;
+    asm_dump_flag debug_flag = asm_dump_flag::disable;
     const std::string loglevel_prefix = "loglevel_";
     for (const auto& flag: flags)
     {
       if (flag == disable_dump_map)
         debug_flag = asm_dump_flag::disable;
+      else if (flag == text_dump_map)
+        debug_flag = asm_dump_flag::text;
       else if (flag == full_dump_map)
         debug_flag = asm_dump_flag::full;
       else if (flag.find(prefix) == 0)

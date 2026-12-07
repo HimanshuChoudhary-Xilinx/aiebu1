@@ -17,7 +17,7 @@ foreach(tfile ${tfiles})
   set(samplegold "${sample}.gold")
 
   add_test(NAME ${sample}_cpp
-    COMMAND aiebu-asm  -t aie2ps -c "${tfile}" -o "${samplecppelf}"
+    COMMAND aiebu-asm  -t aie2ps -c "${tfile}" -o "${samplecppelf}" -f textdump
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
   if (${CMAKE_SYSTEM_NAME} STREQUAL "Linux")

@@ -97,12 +97,12 @@ static int test_config(const std::string& dir)
   std::vector<char> config_json;
   read_file(dir + "/config.json", config_json);
 
-  // No "disabledump" flag → .dump section is included in the ELF, allowing
-  // get_save_timestamps() to read timestamp locations from it.
+  // "textdump" flag → text debug info is emitted into the ELF, allowing
+  // get_op_locations() to read timestamp locations from it.
   aiebu::aiebu_assembler as_build(
       aiebu::aiebu_assembler::buffer_type::aie4_config,
       {},
-      {} /* no flags */,
+      {"textdump"},
       {dir},
       config_json);
 
@@ -126,13 +126,13 @@ static int test_target(const std::string& dir)
   std::vector<char> asm_buf;
   read_file(dir + "/test.asm", asm_buf);
 
-  // No "disabledump" flag → .dump section is written.
+  // "textdump" flag → text debug info (.dump section) is written.
   // libpaths contains the test directory so that .include directives inside
   // test.asm resolve correctly (aie_runtime_control.asm, pdi.asm, etc.).
   aiebu::aiebu_assembler as_build(
       aiebu::aiebu_assembler::buffer_type::asm_aie4,
       asm_buf,
-      std::vector<std::string>{} /* no flags */,
+      std::vector<std::string>{"textdump"},
       std::vector<std::string>{dir} /* search path for .include */);
 
   ELFIO::elfio elf = load_elfio_from_buffer(as_build.get_elf());

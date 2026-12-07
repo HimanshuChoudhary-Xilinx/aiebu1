@@ -45,9 +45,9 @@ const std::string default_source_filename = "default";
 namespace aiebu {
 
 enum class asm_dump_flag {
-  text,     //Only text section dump information is generated and dumped in .dump section & debug_map.json
-  disable,  //Only text section dump information is generated but dumped in debug_map.json only
-  full      //Both text & data section dump information is generated and dumped in .dump section & debug_map.json
+  text,     //Only text section dump information is generated and dumped in .dump section (flag: textdump)
+  disable,  //No dump information is generated (default, flag: disabledump)
+  full      //Both text & data section dump information is generated and dumped in .dump section & debug_map.json (flag: fulldump)
 };
 
 #define HEADER_ACCESS_GET_SET( TYPE, FNAME )  \

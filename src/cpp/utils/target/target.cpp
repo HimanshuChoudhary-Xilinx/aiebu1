@@ -211,7 +211,7 @@ target_aie2ps::assemble(const sub_cmd_options &options)
             ("asm,c", "ASM File", cxxopts::value<decltype(input_file)>())
             ("j,json", "control packet Patching json file", cxxopts::value<decltype(external_buffers_file)>())
             ("L,libpath", "libs path", cxxopts::value<decltype(libpaths)>())
-            ("f,flag", "flags (e.g., 'disabledump', 'fulldump', 'loglevel_error', 'loglevel_warn', 'loglevel_info', 'loglevel_debug')", cxxopts::value<decltype(flags)>())
+            ("f,flag", "flags (e.g., 'disabledump' (default), 'textdump', 'fulldump', 'loglevel_error', 'loglevel_warn', 'loglevel_info', 'loglevel_debug')", cxxopts::value<decltype(flags)>())
             ("help,h", "show help message and exit", cxxopts::value<bool>()->default_value("false"))
     ;
 
@@ -351,7 +351,7 @@ target_aie4::assemble(const sub_cmd_options &_options)
             ("asm,c", "ASM File", cxxopts::value<decltype(input_file)>())
             ("j,json", "control packet Patching json file", cxxopts::value<decltype(external_buffers_file)>())
             ("L,libpath", "libs path", cxxopts::value<decltype(libpaths)>())
-            ("f,flag", "flags (e.g., 'disabledump', 'fulldump', 'loglevel_error', 'loglevel_warn', 'loglevel_info', 'loglevel_debug')", cxxopts::value<decltype(flags)>())
+            ("f,flag", "flags (e.g., 'disabledump' (default), 'textdump', 'fulldump', 'loglevel_error', 'loglevel_warn', 'loglevel_info', 'loglevel_debug')", cxxopts::value<decltype(flags)>())
             ("help,h", "show help message and exit", cxxopts::value<bool>()->default_value("false"))
     ;
 
@@ -422,7 +422,7 @@ asm_config_parser::parser(const sub_cmd_options &options)
     all_options.add_options()
             ("o,outputelf", "ELF output file name", cxxopts::value<decltype(output_elffile)>())
             ("j,json", "control packet Patching json file", cxxopts::value<decltype(json_file)>())
-            ("f,flag", "flags (e.g., 'disabledump', 'fulldump', 'opt_level_1', 'compress=zstd', 'compress=zstd:<level>', 'compress=none', 'loglevel_error', 'loglevel_warn', 'loglevel_info', 'loglevel_debug')", cxxopts::value<decltype(flags)>())
+            ("f,flag", "flags (e.g., 'disabledump' (default), 'textdump', 'fulldump', 'opt_level_1', 'compress=zstd', 'compress=zstd:<level>', 'compress=none', 'loglevel_error', 'loglevel_warn', 'loglevel_info', 'loglevel_debug')", cxxopts::value<decltype(flags)>())
             ("O,optimization", "optimization level (1-4)", cxxopts::value<int>()->default_value("0"))
             ("h,help", "show help message and exit", cxxopts::value<bool>()->default_value("false"))
     ;

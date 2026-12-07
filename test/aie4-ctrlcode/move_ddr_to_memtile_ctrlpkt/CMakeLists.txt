@@ -24,7 +24,7 @@ add_custom_target(aie4_ctrlpkt ALL
   DEPENDS ctrlpkt0.bin external_buffer_id.json config.json test.asm aie4_pdi.asm aie4_ctrlpkt.asm)
 
 add_test(NAME "aie4_ctrlpkt_elf"
-  COMMAND aiebu-asm -t aie4_config -j "${CMAKE_CURRENT_BINARY_DIR}/config.json" -o aie4_ctrlpkt.elf
+  COMMAND aiebu-asm -t aie4_config -j "${CMAKE_CURRENT_BINARY_DIR}/config.json" -o aie4_ctrlpkt.elf -f textdump
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
 add_test(NAME "aie4_ctrlpkt_elf_md5sum"

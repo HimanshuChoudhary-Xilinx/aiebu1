@@ -244,8 +244,10 @@ class aiebu_assembler
      * @artifact:           file_artifact object contains the mapping between
      *                      virtual file (in-memory buffer) name and its binary
      * @flags:              Configuration flags for the assembler. Recognized values:
-     *                        disabledump           — disable debug dump sections
-     *                        fulldump              — enable full debug dump
+     *                        disabledump           — disable debug dump sections (default)
+     *                        textdump              — dump text section debug info only
+     *                                               (.dump section / DWARF)
+     *                        fulldump              — enable full debug dump (text + data)
      *                        opt_level_1           — enable optimization level 1
      *                        compress             — compress .ctrltext* / .ctrldata*
      *                                               sections using zstd at default
